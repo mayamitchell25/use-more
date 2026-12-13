@@ -1,0 +1,54 @@
+{
+  "name": "use-more",
+  "version": "1.0.0",
+  "description": "Show more that never makes you read back: cuts long text at a whole line, keeps your own label, and no word moves when it opens.",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./label.css": "./src/label.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./src/label.css"
+  ],
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "react",
+    "hook",
+    "show-more",
+    "read-more",
+    "truncate",
+    "line-clamp",
+    "accessibility"
+  ],
+  "author": "Maya Kai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mayamitchell25/use-more.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mayamitchell25/use-more/issues"
+  },
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/"
+  }
+}

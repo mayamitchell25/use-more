@@ -1,0 +1,29 @@
+/*
+  use-more label: first paint. Before the script has measured (server-rendered HTML, or the frame before
+  hydration), the text shows `--more-lines` lines and the trigger's row is kept, unseen, beneath it. Nothing
+  flashes open on load and the page doesn't jump when the script takes over. Once attached, the text gets
+  data-more-ready and the engine does the sizing.
+
+  Mark up: <p data-more-lines style="--more-lines: 3">…</p> <button data-more-trigger>See more</button>
+  (useMore's getTextProps / getTriggerProps add these). A border-box text element with vertical padding
+  sets --more-pad to that padding.
+*/
+[data-more-lines]:not([data-more-ready]) {
+  max-height: calc(var(--more-lines, 3) * 1lh + var(--more-pad, 0px));
+  overflow: hidden;
+  overflow: clip;
+  overflow-clip-margin: content-box;
+}
+@supports not (height: 1lh) {
+  [data-more-lines]:not([data-more-ready]) { max-height: calc(var(--more-lines, 3) * var(--more-lh, 1.5em) + var(--more-pad, 0px)); }
+}
+[data-more-lines]:not([data-more-ready]) ~ [data-more-trigger] { visibility: hidden; }
+[data-more-collapse] { visibility: hidden; }
+
+/* printing: the whole text, no triggers, no row kept for them (attachLabel marks these elements) */
+@media print {
+  [data-more-label], [data-more-lines] { max-height: none !important; overflow: visible !important; }
+  [data-more-root] { padding-bottom: var(--more-base-pad, 0px) !important; }
+  [data-more-label] { margin-bottom: var(--more-base-mb, 0px) !important; }
+  [data-more-trigger], [data-more-collapse] { display: none !important; }
+}
