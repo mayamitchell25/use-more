@@ -2,6 +2,8 @@
 
 A "show more" that never makes you read back.
 
+**Read the essay: [More](https://mayakai.me/more).** It explains the problem and shows the fix in working demos.
+
 Most apps cut long text by character count, so the cut lands mid-line, and opening it fills in words on lines the reader has already passed. `use-more` cuts at a whole line instead and puts your label where it fits, so when the text opens, no word moves. The new lines simply appear below.
 
 It's headless: you keep your own text, your own button, your own words and styles. More only decides where the cut falls and where the button sits.
